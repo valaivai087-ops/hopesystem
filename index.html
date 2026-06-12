@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>希望模型系統｜找回行動力 × 精準補充</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050810;--s1:#08101E;--s2:#0B1728;--card:#0F1E34;--bdr:#162840;--bdr2:#1E3358;
+  --txt:#D8E8F8;--dim:#486080;--dim2:#2E4868;
+  --gold:#C89030;--gold2:#A07020;--gg:rgba(200,144,48,.1);
+  --teal:#00B8A0;--teal2:#009880;--gt:rgba(0,184,160,.09);
+  --rose:#E05878;
+  /* hope palette — warm + cool */
+  --hope:#F59E0B;    /* 希望 amber */
+  --energy:#F97316;  /* 能量 orange */
+  --neuro:#818CF8;   /* 神經 indigo */
+  --gut:#34D399;     /* 腸道 emerald */
+  --neg:#6080D8;--hyd:#30C8C0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans TC','Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+.topbar{position:sticky;top:0;z-index:300;background:rgba(5,8,16,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--bdr);padding:0 18px;display:flex;align-items:center;height:52px;gap:0;}
+.brand{font-size:15px;font-weight:900;color:var(--hope);letter-spacing:.5px;flex-shrink:0;margin-right:14px;}
+.brand em{color:var(--txt);font-style:normal;font-weight:300;font-size:13px;}
+.nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nb{flex:none;padding:0 12px;height:52px;font-size:12px;font-weight:600;border:none;background:none;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap;font-family:inherit;}
+.nb.on{color:var(--hope);border-bottom-color:var(--hope);}
+.nb:hover:not(.on){color:var(--txt);}
+.buy-top{flex-shrink:0;margin-left:8px;padding:8px 15px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#040200;font-size:12px;font-weight:700;border:none;border-radius:8px;cursor:pointer;font-family:inherit;text-decoration:none;display:flex;align-items:center;gap:5px;transition:.15s;white-space:nowrap;}
+.buy-top:hover{opacity:.87;transform:translateY(-1px);}
+
+.pg{display:none;} .pg.on{display:block;}
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px;}
+.sec-h{font-size:clamp(21px,4vw,30px);font-weight:900;letter-spacing:-1px;margin-bottom:6px;}
+.sec-s{font-size:13px;color:var(--dim);margin-bottom:22px;font-weight:300;}
+.divider{border:none;border-top:1px solid var(--bdr);margin:44px 0;}
+
+/* BUY BANNER */
+.bb{background:linear-gradient(135deg,rgba(200,144,48,.1),rgba(200,144,48,.04));border:1px solid rgba(200,144,48,.22);border-radius:18px;padding:28px;text-align:center;max-width:700px;margin:0 auto;}
+.bb-h{font-size:clamp(17px,3.5vw,24px);font-weight:900;color:var(--gold);margin-bottom:6px;}
+.bb-p{font-size:13px;color:var(--dim);line-height:1.8;margin-bottom:20px;}
+.bb-a{display:inline-flex;align-items:center;gap:6px;padding:13px 32px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#040200;font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;transition:.2s;}
+.bb-a:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(200,144,48,.26);}
+.bb-note{font-size:11px;color:var(--dim);margin-top:9px;}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 18px;text-align:center;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.1;pointer-events:none;}
+.oa{width:560px;height:560px;background:var(--hope);top:-180px;left:-150px;}
+.ob{width:360px;height:360px;background:var(--gold);bottom:-90px;right:-90px;}
+.oc{width:300px;height:300px;background:#6030B8;top:44%;left:52%;transform:translate(-50%,-50%);}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--hope);text-transform:uppercase;margin-bottom:14px;}
+.hero-h1{font-size:clamp(42px,9vw,96px);font-weight:900;line-height:.93;letter-spacing:-3px;margin-bottom:14px;background:linear-gradient(140deg,var(--txt) 20%,var(--hope) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:clamp(14px,2vw,17px);color:var(--dim);max-width:520px;margin:0 auto 30px;line-height:2;font-weight:300;}
+.hope-formula{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px;}
+.hf{padding:8px 17px;border-radius:24px;font-size:13px;font-weight:700;border:1px solid;}
+.hf.t{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3);color:var(--hope);}
+.hf.g{background:rgba(200,144,48,.08);border-color:rgba(200,144,48,.3);color:var(--gold);}
+.hf.x{color:var(--dim);border-color:transparent;background:transparent;font-size:17px;}
+.hero-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;}
+.btn-t{padding:13px 28px;background:linear-gradient(135deg,var(--hope),var(--gold2));color:#040200;font-size:14px;font-weight:700;border:none;border-radius:10px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;transition:.2s;}
+.btn-t:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,.22);}
+.btn-g{padding:13px 28px;background:transparent;color:var(--gold);font-size:14px;font-weight:700;border:1.5px solid rgba(200,144,48,.35);border-radius:10px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;transition:.2s;}
+.btn-g:hover{border-color:var(--gold);background:var(--gg);}
+
+/* DIAGNOSIS */
+.d-intro{background:var(--card);border:1px solid var(--bdr2);border-radius:14px;padding:20px;text-align:center;margin-bottom:22px;}
+.d-intro h2{font-size:19px;font-weight:900;color:var(--hope);margin-bottom:4px;}
+.d-intro p{font-size:13px;color:var(--dim);line-height:1.7;}
+.d-step{display:flex;align-items:center;gap:9px;margin-bottom:15px;}
+.d-n{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--hope),var(--gold2));color:#040200;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.d-lbl{font-size:15px;font-weight:700;}
+.d-sub{font-size:11px;color:var(--dim);margin-top:1px;}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;margin-bottom:22px;}
+.sym-btn{background:var(--card);border:1.5px solid var(--bdr);border-radius:11px;padding:12px 13px;cursor:pointer;color:var(--txt);font-family:inherit;transition:.18s;text-align:left;}
+.sym-btn:hover{border-color:var(--hope);background:rgba(245,158,11,.06);}
+.sym-btn.sel{border-color:var(--hope);background:rgba(245,158,11,.08);}
+.sy-icon{font-size:17px;display:block;margin-bottom:3px;}
+.sy-name{font-size:13px;font-weight:600;display:block;}
+.sy-sub{font-size:10px;color:var(--dim);display:block;margin-top:2px;}
+.sym-btn.sel .sy-name{color:var(--hope);}
+.run-btn{display:block;margin:0 auto;padding:12px 28px;background:linear-gradient(135deg,var(--hope),var(--gold2));color:#040200;font-size:14px;font-weight:700;border:none;border-radius:10px;cursor:pointer;font-family:inherit;transition:.2s;}
+.run-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(245,158,11,.2);}
+.rst-btn{display:block;margin:9px auto 0;padding:9px 19px;background:transparent;color:var(--dim);font-size:12px;border:1px solid var(--bdr);border-radius:8px;cursor:pointer;font-family:inherit;}
+.d-result{display:none;} .d-result.show{display:block;}
+.sys-score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin-bottom:22px;}
+.ssg{background:var(--card);border:1.5px solid var(--bdr);border-radius:13px;padding:14px;}
+.ssg.hit{border-width:2px;}
+.ssg-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.ssg-ico{font-size:20px;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ssg-name{font-size:14px;font-weight:700;}
+.ssg-pct{font-size:11px;margin-top:2px;}
+.ssg-bar-bg{height:4px;background:var(--bdr);border-radius:3px;margin-bottom:8px;}
+.ssg-bar{height:100%;border-radius:3px;transition:.6s;}
+.ssg-syms{display:flex;flex-wrap:wrap;gap:4px;}
+.ssg-sym-tag{font-size:10px;padding:2px 7px;border-radius:5px;font-weight:600;}
+.rec-h{font-size:14px;font-weight:700;color:var(--gold);margin:20px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--bdr);}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px;margin-bottom:20px;}
+.rec-card{background:var(--card);border:1px solid var(--bdr2);border-radius:13px;padding:15px;border-top:3px solid;}
+.rc-sys{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px;}
+.rc-name{font-size:16px;font-weight:700;margin-bottom:3px;}
+.rc-mech{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:4px;}
+.rc-effect{font-size:12px;color:var(--hope);font-weight:600;margin-bottom:5px;}
+.rc-why{font-size:12px;color:var(--dim);line-height:1.65;margin-bottom:10px;}
+.rc-buy{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#040200;font-size:12px;font-weight:700;border-radius:7px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:.14s;}
+.rc-buy:hover{opacity:.84;transform:translateY(-1px);}
+
+/* SYSTEMS (3 nutrient systems) */
+.sys-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.sys-tab{padding:8px 18px;border-radius:20px;border:1.5px solid var(--bdr);background:transparent;cursor:pointer;font-size:13px;font-weight:700;color:var(--dim);transition:.17s;font-family:inherit;white-space:nowrap;}
+.sys-tab.on{color:#040200;border-color:transparent;}
+.sys-content{display:none;} .sys-content.on{display:block;}
+.sys-head{margin-bottom:18px;}
+.sys-h1{font-size:22px;font-weight:900;letter-spacing:-1px;margin-bottom:3px;}
+.sys-why{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:12px;}
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px;}
+.nt-card{border-radius:13px;padding:15px;border:1px solid var(--bdr2);}
+.nt-card.energy{background:rgba(249,115,22,.06);border-left:3px solid var(--energy);}
+.nt-card.neuro{background:rgba(129,140,248,.06);border-left:3px solid var(--neuro);}
+.nt-card.gut{background:rgba(52,211,153,.06);border-left:3px solid var(--gut);}
+.nt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.nt-name{font-size:15px;font-weight:700;}
+.nt-mech-badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:5px;white-space:nowrap;}
+.nt-effect{font-size:12px;font-weight:700;margin-bottom:4px;}
+.nt-detail{font-size:12px;color:var(--dim);line-height:1.65;margin-bottom:9px;}
+.nt-hope-link{font-size:11px;padding:4px 10px;border-radius:6px;font-weight:600;margin-bottom:8px;display:inline-block;}
+.nt-buy{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#040200;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:.13s;}
+.nt-buy:hover{opacity:.84;}
+.tech-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;}
+.tech-card{border-radius:12px;padding:14px;}
+.tech-neg{background:rgba(96,128,216,.08);border:1px solid rgba(96,128,216,.22);}
+.tech-hyd{background:rgba(48,200,192,.08);border:1px solid rgba(48,200,192,.22);}
+.tech-t{font-size:13px;font-weight:700;margin-bottom:7px;}
+.tech-flow{font-size:12px;color:var(--dim);line-height:1.9;}
+.tech-flow b{color:var(--txt);}
+.tech-flow .arr{color:var(--hope);}
+.tech-buy{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:6px 13px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#020A08;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:.13s;}
+
+/* PHILOSOPHY */
+.formula-box{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(200,144,48,.04));border:1px solid rgba(245,158,11,.2);border-radius:13px;padding:18px;text-align:center;font-size:14px;line-height:2.6;color:var(--dim);margin-bottom:16px;}
+.formula-box b{color:var(--txt);font-size:15px;}
+.formula-box .eq{color:var(--gold);font-size:18px;font-weight:900;}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+.lcard{background:var(--card);border:1px solid var(--bdr2);border-radius:13px;padding:17px;}
+.lc-t{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--hope);margin-bottom:8px;}
+.lc-b{font-size:13px;color:var(--dim);line-height:1.9;}
+.lc-b b{color:var(--txt);} .lc-b .hl{color:var(--hope);} .lc-b .warn{color:var(--rose);}
+.despair-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.dvs-card{background:var(--card);border-radius:13px;padding:16px;border:1px solid var(--bdr);}
+.dvs-title{font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr);}
+.dvs-chain{font-size:13px;line-height:2.2;color:var(--dim);}
+.dvs-chain b{font-size:15px;}
+.dvs-chain .arr{color:var(--hope);}
+.quote-box{background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(0,184,160,.04));border-left:3px solid var(--hope);border-radius:0 13px 13px 0;padding:20px 22px;margin-bottom:20px;font-size:16px;line-height:2;color:var(--dim);font-style:italic;}
+.quote-box b{color:var(--txt);font-style:normal;}
+.quote-box .hl{color:var(--hope);font-style:normal;font-weight:700;}
+
+/* FLASHCARD */
+.fcmeta{display:flex;gap:12px;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:11px 15px;margin-bottom:13px;align-items:center;}
+.fcm-i{display:flex;flex-direction:column;align-items:center;}
+.fcm-l{font-size:9px;color:var(--dim);}
+.fcm-v{font-size:18px;font-weight:700;color:var(--hope);}
+.mla{margin-left:auto;display:flex;gap:7px;}
+.pbar-w{height:4px;background:var(--bdr);border-radius:3px;margin-bottom:11px;}
+.pbar-f{height:100%;background:linear-gradient(90deg,var(--hope),var(--gold));border-radius:3px;transition:.3s;}
+.fcwrap{perspective:1100px;max-width:500px;margin:0 auto;}
+.fc{width:100%;height:295px;position:relative;transform-style:preserve-3d;transition:.52s cubic-bezier(.4,0,.2,1);cursor:pointer;}
+.fc.flip{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;text-align:center;border:1px solid var(--bdr2);}
+.front{background:var(--card);}
+.back{background:linear-gradient(135deg,var(--card),#0D1E34);transform:rotateY(180deg);}
+.fc-eye{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;color:var(--hope);}
+.fc-big{font-size:38px;font-weight:900;letter-spacing:-1.5px;margin-bottom:7px;}
+.fc-hint{font-size:12px;color:var(--dim);}
+.fc-zh{font-size:18px;font-weight:700;color:var(--hope);margin-bottom:9px;}
+.fc-detail{font-size:12px;color:var(--dim);line-height:1.7;max-width:340px;}
+.fc-btns{display:none;gap:9px;justify-content:center;margin-top:13px;}
+.fc-tap{font-size:11px;color:var(--dim);text-align:center;margin-top:8px;}
+.ctr-txt{font-size:11px;color:var(--dim);text-align:center;margin-bottom:10px;}
+.btn{padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:.17s;}
+.btn-ok{background:rgba(245,158,11,.14);color:var(--hope);border:1px solid rgba(245,158,11,.3);}
+.btn-ok:hover{background:rgba(245,158,11,.26);}
+.btn-bad{background:rgba(224,88,120,.12);color:var(--rose);border:1px solid rgba(224,88,120,.28);}
+.btn-bad:hover{background:rgba(224,88,120,.24);}
+.btn-ghost{background:var(--card);color:var(--dim);border:1px solid var(--bdr);}
+.btn-ghost:hover{border-color:var(--bdr2);color:var(--txt);}
+.result-box{text-align:center;padding:32px;background:var(--card);border-radius:15px;border:1px solid var(--bdr2);}
+.r-stars{font-size:28px;letter-spacing:4px;margin-bottom:6px;}
+.r-score{font-size:52px;font-weight:900;color:var(--hope);}
+.r-msg{font-size:13px;color:var(--dim);margin-bottom:16px;}
+
+/* QUIZ */
+.q-type{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--hope);text-transform:uppercase;margin-bottom:7px;display:inline-block;}
+.q-q{font-size:18px;font-weight:700;margin-bottom:18px;line-height:1.4;}
+.q-opts{display:grid;gap:8px;}
+.qopt{background:var(--card);border:1.5px solid var(--bdr);border-radius:11px;padding:13px 16px;font-size:13px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;transition:.17s;line-height:1.4;}
+.qopt:hover:not(:disabled){border-color:var(--hope);background:rgba(245,158,11,.05);}
+.qopt.ok{border-color:var(--hope);background:rgba(245,158,11,.08);color:var(--hope);}
+.qopt.bad{border-color:var(--rose);background:rgba(224,88,120,.1);color:var(--rose);}
+.q-exp{background:var(--card);border:1px solid var(--bdr2);border-radius:10px;padding:13px;margin-top:10px;font-size:13px;line-height:1.7;display:none;color:var(--dim);}
+.q-exp.show{display:block;}
+.q-exp b{color:var(--hope);}
+.q-next-w{text-align:center;margin-top:10px;display:none;}
+.combo{display:none;position:fixed;top:60px;right:14px;background:var(--hope);color:#040200;font-weight:800;font-size:13px;border-radius:9px;padding:7px 14px;z-index:600;animation:cpop .4s ease;}
+@keyframes cpop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+
+/* action steps flow */
+.action-flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:320px;margin:14px auto 20px;}
+.af-item{width:100%;background:var(--s2);border:1px solid var(--bdr2);border-radius:10px;padding:11px 16px;font-size:14px;text-align:center;font-weight:600;}
+.af-arr{color:var(--hope);opacity:.5;font-size:18px;padding:3px 0;text-align:center;}
+.hope-meter{background:var(--card);border:1px solid var(--bdr2);border-radius:13px;padding:18px;margin-bottom:14px;}
+.hm-title{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--hope);margin-bottom:12px;text-align:center;text-transform:uppercase;}
+.hm-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.hm-label{font-size:12px;color:var(--dim);min-width:70px;}
+.hm-bar-bg{flex:1;height:6px;background:var(--bdr);border-radius:3px;}
+.hm-bar{height:100%;border-radius:3px;}
+.hm-val{font-size:12px;font-weight:700;min-width:32px;text-align:right;}
+
+@media(max-width:600px){
+  .phil-grid{grid-template-columns:1fr;}
+  .tech-row{grid-template-columns:1fr;}
+  .sym-grid{grid-template-columns:repeat(2,1fr);}
+  .despair-vs{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">希望<em>模型系統</em></div>
+  <nav class="nav">
+    <button class="nb on" onclick="gp('home',this)">✨ 首頁</button>
+    <button class="nb" onclick="gp('diag',this)">🩺 希望診斷</button>
+    <button class="nb" onclick="gp('systems',this)">💊 三大補充系統</button>
+    <button class="nb" onclick="gp('learn',this)">📖 學習原理</button>
+    <button class="nb" onclick="gp('flash',this)">🃏 閃卡</button>
+    <button class="nb" onclick="gp('quiz',this)">🧠 測驗</button>
+  </nav>
+  <a class="buy-top" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">🛒 立即訂購</a>
+</div>
+
+<div id="comboBadge" class="combo"></div>
+
+<!-- ═══ HOME ═══ -->
+<div class="pg on" id="pg-home">
+<div class="hero">
+  <div class="orb oa"></div><div class="orb ob"></div><div class="orb oc"></div>
+  <div style="position:relative;z-index:1;max-width:640px;margin:0 auto;">
+    <div class="hero-tag">希望模型 Hope Model</div>
+    <h1 class="hero-h1">仍有<br>下一步</h1>
+    <p class="hero-p">希望不是相信奇蹟。<br>希望是<b style="color:var(--hope)">相信自己仍有改變結果的能力</b>。<br>體力回來，希望就回來。</p>
+    <div class="hope-formula">
+      <span class="hf t">目標</span>
+      <span class="hf x">×</span>
+      <span class="hf t">路徑</span>
+      <span class="hf x">×</span>
+      <span class="hf t">行動能力</span>
+      <span class="hf x">=</span>
+      <span class="hf g">希望</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-t" onclick="gp('diag',document.querySelectorAll('.nb')[1])">🩺 診斷我的希望指數</button>
+      <a class="btn-g" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">查看團購商品 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:0">
+  <div class="sec-h" style="text-align:center;margin-bottom:14px;">希望從<span style="color:var(--hope)">哪裡</span>來？</div>
+
+  <!-- hope meter -->
+  <div class="hope-meter" style="max-width:600px;margin:0 auto 28px">
+    <div class="hm-title">希望指數三根支柱</div>
+    <div class="hm-row"><span class="hm-label">能量系統</span><div class="hm-bar-bg"><div class="hm-bar" style="background:var(--energy);width:85%"></div></div><span class="hm-val" style="color:var(--energy)">體力↑</span></div>
+    <div class="hm-row"><span class="hm-label">神經系統</span><div class="hm-bar-bg"><div class="hm-bar" style="background:var(--neuro);width:78%"></div></div><span class="hm-val" style="color:var(--neuro)">焦慮↓</span></div>
+    <div class="hm-row"><span class="hm-label">腸道系統</span><div class="hm-bar-bg"><div class="hm-bar" style="background:var(--gut);width:72%"></div></div><span class="hm-val" style="color:var(--gut)">情緒↑</span></div>
+    <div style="font-size:12px;color:var(--dim);text-align:center;margin-top:10px;">三個系統同步提升 → 行動能力↑ → 希望自然回來</div>
+  </div>
+
+  <!-- hope generation cycle -->
+  <div class="action-flow">
+    <div class="af-item" style="color:var(--hope)">🌱 小行動</div><div class="af-arr">↓</div>
+    <div class="af-item">💪 小改善</div><div class="af-arr">↓</div>
+    <div class="af-item">✅ 小成功</div><div class="af-arr">↓</div>
+    <div class="af-item">📈 信心增加</div><div class="af-arr">↓</div>
+    <div class="af-item" style="color:var(--hope);background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)">✨ 希望增加</div>
+  </div>
+
+  <div class="bb" style="margin-top:8px">
+    <div class="bb-h">🛒 補充能量 = 創造希望的材料</div>
+    <div class="bb-p">體力回來→行動變多→改善出現→希望自然滋生<br>冠貞生技 × 大鳥工作坊精選，每款對應希望系統節點</div>
+    <a class="bb-a" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">前往 7-ELEVEN 賣貨便訂購 →</a>
+    <div class="bb-note">可透過 LINE 群詢問最適合個人狀況的組合</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ DIAGNOSIS ═══ -->
+<div class="pg" id="pg-diag">
+<div class="wrap">
+  <div class="d-intro">
+    <h2>🩺 希望指數診斷</h2>
+    <p>選擇你目前正在經歷的狀況 → 定位是哪個系統影響希望感 → 給出精準補充建議</p>
+  </div>
+  <div class="d-step"><div class="d-n">1</div><div><div class="d-lbl">選擇你的狀況（可多選）</div><div class="d-sub">每個症狀都對應影響希望感的特定系統</div></div></div>
+  <div class="sym-grid" id="symGrid"></div>
+  <div style="text-align:center;margin-bottom:20px">
+    <button class="run-btn" onclick="runDiag()">🔍 分析我的希望系統</button>
+    <button class="rst-btn" onclick="resetDiag()">重新選擇</button>
+  </div>
+  <div class="d-result" id="diagResult">
+    <div class="d-step" style="margin-top:6px"><div class="d-n">2</div><div><div class="d-lbl">你的希望系統分析</div><div class="d-sub">分數越高 = 越需要優先補充這個系統</div></div></div>
+    <div class="sys-score-grid" id="sysScoreGrid"></div>
+    <div class="rec-h">💊 針對你的狀況：精準補充建議（機制 + 行銷重點）</div>
+    <div class="rec-grid" id="recGrid"></div>
+    <div class="bb" style="margin-top:22px">
+      <div class="bb-h">體力回來，希望就回來</div>
+      <div class="bb-p">行動能力是希望的基礎<br>補充正確材料，讓身體有力量走下一步</div>
+      <a class="bb-a" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">🛒 立即前往訂購</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SYSTEMS ═══ -->
+<div class="pg" id="pg-systems">
+<div class="wrap">
+  <div class="sec-h">三大補充<span style="color:var(--hope)">系統</span></div>
+  <div class="sec-s">每個系統說明機制、行銷果效，點選標籤切換</div>
+  <div class="sys-tabs">
+    <button class="sys-tab on" onclick="setSysTab('energy',this)" style="background:var(--energy);color:#040200">⚡ 能量系統</button>
+    <button class="sys-tab" onclick="setSysTab('neuro',this)">🧠 神經系統</button>
+    <button class="sys-tab" onclick="setSysTab('gut',this)">🦠 腸道系統</button>
+  </div>
+  <div id="sysContents"></div>
+</div>
+</div>
+
+<!-- ═══ LEARN ═══ -->
+<div class="pg" id="pg-learn">
+<div class="wrap">
+  <div class="sec-h">希望<span style="color:var(--hope)">原理</span></div>
+  <div class="sec-s">理解希望的本質，才能找到真正的出路</div>
+
+  <div class="formula-box">
+    <b>希望</b> <span class="eq">=</span>
+    <b>目標（Goal）</b> <span style="color:var(--hope)">×</span>
+    <b>路徑（Pathway）</b> <span style="color:var(--hope)">×</span>
+    <b>能動性（Agency）</b>
+    <br><span style="font-size:13px;font-style:italic">三者缺一不可。只要有其中一項存在，希望就能存在。</span>
+  </div>
+
+  <div class="despair-vs">
+    <div class="dvs-card" style="border-color:rgba(224,88,120,.25)">
+      <div class="dvs-title" style="color:var(--rose)">❌ 絕望路徑</div>
+      <div class="dvs-chain">
+        <b>癌症</b> <span class="arr">→</span> 恐懼 <span class="arr">→</span> 絕望 <span class="arr">→</span> 放棄
+        <br><br><span style="font-size:11px;color:var(--rose)">放棄 → 停止行動 → 系統退化</span>
+      </div>
+    </div>
+    <div class="dvs-card" style="border-color:rgba(245,158,11,.25)">
+      <div class="dvs-title" style="color:var(--hope)">✅ 希望路徑</div>
+      <div class="dvs-chain">
+        <b>癌症</b> <span class="arr">→</span> 理解 <span class="arr">→</span> 行動 <span class="arr">→</span> 改善 <span class="arr">→</span> <b style="color:var(--hope)">希望</b>
+        <br><br><span style="font-size:11px;color:var(--hope)">希望不是等來的，是行動後產生的</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phil-grid">
+    <div class="lcard">
+      <div class="lc-t">🔬 系統論解析</div>
+      <div class="lc-b">
+        希望不是情緒，而是<b>系統狀態</b>。<br><br>
+        相信無論做什麼都沒用 → <span class="warn">系統封閉</span><br>
+        相信還有改善空間 → <span class="hl">系統開放</span><br><br>
+        開放系統才能接受改變，才能進步。
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lc-t">🔄 控制論解析</div>
+      <div class="lc-b">
+        希望本質是：<b>未來誤差可被修正</b><br><br>
+        今天狀況不好，但你相信：<br>
+        透過睡眠、透過營養、透過治療<br>
+        <span class="hl">可以改善</span> = 這就是希望。<br><br>
+        希望不需要100%確定，只需要<b>「仍有可能」</b>
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lc-t">🧠 預測模型解析</div>
+      <div class="lc-b">
+        絕望公式：未來預測 = 持續惡化<br>
+        <b class="hl">希望公式：未來預測 = 存在改善機率</b><br><br>
+        三種絕望來源：<br>
+        ① <b>失去控制感</b>：感覺命運決定一切<br>
+        ② <b>只看終點</b>：忽略今天能進步什麼<br>
+        ③ <b>看不到進步</b>：只看大結果忽略小改善
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lc-t">🌱 重建希望的方法</div>
+      <div class="lc-b">
+        <b>轉移焦點</b>：從「會不會復發」→「今天能做什麼」<br><br>
+        <b>觀察小改善</b>：睡眠改善、體力增加、食慾變好<br>
+        每一個小改善 = 一個希望信號<br><br>
+        <b>控制可控的</b>：睡眠、飲食、運動、情緒、學習、社群支持<br>
+        這些全都在你手中
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    真正讓人崩潰的，<b>往往不是疾病</b>。<br>
+    而是：<span class="hl">相信未來已經沒有任何可能。</span><br><br>
+    而真正讓生命重新啟動的，往往也不是奇蹟。<br>
+    而是：<b>相信自己仍然擁有下一步</b>。<br><br>
+    這就是希望模型最核心的力量。
+  </div>
+
+  <div class="bb">
+    <div class="bb-h">希望，從體力開始建立</div>
+    <div class="bb-p">有體力才有行動，有行動才有改善，有改善才有希望<br>正確補充，讓每一天都比昨天好一點</div>
+    <a class="bb-a" href="https://myship.7-11.com.tw/general/detail/GM2407210007294" target="_blank">🛒 7-ELEVEN 賣貨便 立即訂購</a>
+  </div>
+</div>
+</div>
+
+<!-- ═══ FLASH ═══ -->
+<div class="pg" id="pg-flash">
+<div class="wrap" style="max-width:560px">
+  <div class="sec-h">閃卡<span style="color:var(--hope)">練習</span></div>
+  <div class="sec-s">希望模型 × 三大系統 × 核心概念</div>
+  <div class="fcmeta">
+    <div class="fcm-i"><div class="fcm-l">已看</div><div class="fcm-v" id="fcSeen">0</div></div>
+    <div class="fcm-i"><div class="fcm-l">✅</div><div class="fcm-v" id="fcOK">0</div></div>
+    <div class="fcm-i"><div class="fcm-l">❌</div><div class="fcm-v" id="fcNG">0</div></div>
+    <div class="mla"><button class="btn btn-ghost" onclick="startFC()">🔀</button></div>
+  </div>
+  <div class="pbar-w"><div class="pbar-f" id="fcBar"></div></div>
+  <div class="ctr-txt" id="fcCtr"></div>
+  <div class="fcwrap">
+    <div class="fc" id="fcCard" onclick="flipFC()">
+      <div class="face front">
+        <div class="fc-eye" id="fcEye"></div>
+        <div class="fc-big" id="fcBig"></div>
+        <div class="fc-hint">點擊翻面</div>
+      </div>
+      <div class="face back">
+        <div class="fc-eye" id="fcEye2"></div>
+        <div class="fc-zh" id="fcZh"></div>
+        <div class="fc-detail" id="fcDetail"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-tap">翻面後 ✅ / ❌</div>
+  <div class="fc-btns" id="fcBtns">
+    <button class="btn btn-bad" onclick="markFC(false)">❌ 再看</button>
+    <button class="btn btn-ghost" onclick="skipFC()">⏭</button>
+    <button class="btn btn-ok" onclick="markFC(true)">✅ 記得</button>
+  </div>
+  <div id="fcResult" style="display:none;margin-top:22px">
+    <div class="result-box">
+      <div class="r-stars" id="rStars"></div>
+      <div class="r-score" id="rScore"></div>
+      <div class="r-msg" id="rMsg"></div>
+      <button class="btn btn-ok" onclick="startFC()" style="margin-top:13px;padding:10px 22px">再來一輪</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div class="pg" id="pg-quiz">
+<div class="wrap" style="max-width:620px">
+  <div class="sec-h">希望<span style="color:var(--hope)">測驗</span></div>
+  <div class="sec-s">驗證你對希望模型與補充系統的理解</div>
+  <div class="fcmeta">
+    <div class="fcm-i"><div class="fcm-l">第</div><div class="fcm-v" id="qN">1</div></div>
+    <div class="fcm-i"><div class="fcm-l">✅</div><div class="fcm-v" id="qC">0</div></div>
+    <div class="fcm-i"><div class="fcm-l">❌</div><div class="fcm-v" id="qW">0</div></div>
+    <div class="mla"><button class="btn btn-ghost" onclick="startQuiz()">重開</button></div>
+  </div>
+  <div class="pbar-w"><div class="pbar-f" id="qBar"></div></div>
+  <div id="quizArea">
+    <div class="q-type" id="qType">希望模型</div>
+    <div class="q-q" id="qQ"></div>
+    <div class="q-opts" id="qOpts"></div>
+    <div class="q-exp" id="qExp"></div>
+    <div class="q-next-w" id="qNext"><button class="btn btn-ok" style="padding:10px 22px" onclick="nextQ()">下一題 →</button></div>
+  </div>
+  <div id="quizResult" style="display:none;margin-top:22px">
+    <div class="result-box">
+      <div class="r-stars" id="qStars"></div>
+      <div class="r-score" id="qScore"></div>
+      <div class="r-msg" id="qMsg"></div>
+      <button class="btn btn-ok" onclick="startQuiz()" style="margin-top:13px;padding:10px 22px">再測一次</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const BUY='https://myship.7-11.com.tw/general/detail/GM2407210007294';
+
+// ═══════════════════ SYSTEMS DATA ═══════════════════
+const SYSTEMS=[
+{id:'energy',label:'⚡ 能量系統',color:'var(--energy)',bg:'rgba(249,115,22,.06)',
+ title:'⚡ 能量系統',
+ why:'體力 = 希望的物質基礎。沒有能量，任何行動都難以發生。疲勞讓人只剩絕望。提升能量 = 讓行動變得可能 = 希望的直接來源。',
+ neg:'副交感活化 → 氧利用率↑ → 細胞有氧代謝↑ → ATP生成增加 → 體力恢復 → 希望感上升',
+ hyd:'粒線體氧化壓力↓ → 電子傳遞鏈效率↑ → ATP穩定持續 → 疲勞感消除 → 願意行動',
+ nutrients:[
+  {n:'粒線寶（硫辛酸+CoQ10）',mech:'粒線體雙重保護',effect:'⚡ 疲勞消除 + 腦霧改善',
+   detail:'硫辛酸是粒線體抗氧化防線（水脂雙溶）；CoQ10是電子傳遞鏈必需輔酶，95%的ATP生成需要它。雙重作用：保護粒線體不被氧化 + 直接提升ATP生成效率。40歲後CoQ10快速下降，化療使用者更需補充。',card:'energy'},
+  {n:'NMN（+ B3腸寶）',mech:'NAD+直接補充',effect:'⚡ 細胞年輕化 + 持久能量',
+   detail:'NMN→NAD+是粒線體代謝的核心輔酶，也是細胞修復的信號分子。慢性病和化療大量消耗NAD+，補充NMN可以直接恢復細胞能量代謝，並活化Sirtuin長壽蛋白，帶來持續性能量改善。',card:'energy'},
+  {n:'CoQ10',mech:'心臟能量 + ATP核心',effect:'⚡ 心臟力量 + 全身耐力',
+   detail:'心肌細胞ATP需求極高，CoQ10不足=心臟泵血效率下降→全身氧氣供給不足→倦怠感。尤其使用Statin類降膽固醇藥物者，會阻斷CoQ10合成，更需補充。',card:'energy'},
+  {n:'超級B群',mech:'三羧酸循環完整鏈',effect:'⚡ 全身代謝活化',
+   detail:'B1 B2 B3 B5全是粒線體三羧酸循環的輔酶，任一缺乏都會阻斷ATP生成路徑。B群是最基礎的能量補充，缺乏時補充效果立竿見影——精神變好、疲勞感下降。',card:'energy'},
+  {n:'全酶（消化酵素複方）',mech:'吸收效率提升',effect:'⚡ 營養素真正進入細胞',
+   detail:'再好的補充品，吸收差就沒用。全酶含蛋白酶、脂肪酶、澱粉酶，全面提升食物分解效率，讓所有的營養素真正被細胞利用，補充效率倍增。',card:'energy'},
+  {n:'消化全酶',mech:'多酶協同分解',effect:'⚡ 消化負擔↓ + 能量釋出↑',
+   detail:'同時含多種消化酵素，針對蛋白質、脂肪、醣類三大營養素全面分解。消化越完整，從食物提取的能量越多；消化差的人補充消化酵素，體力改善往往讓人驚訝。',card:'energy'},
+  {n:'脾胃健',mech:'消化液刺激分泌',effect:'⚡ 食慾恢復 + 消化力重建',
+   detail:'中草藥複方促進胃酸、膽汁和消化液分泌，恢復消化系統主動功能。對於癌症治療後食慾不振、消化差的患者，脾胃健可以從根本重建消化力，讓飲食中的能量真正被利用。',card:'energy'},
+  {n:'鎂（甘胺酸鎂）',mech:'ATP活化必需礦物',effect:'⚡ 300+酶反應啟動',
+   detail:'每個ATP分子都以Mg-ATP形式存在——缺鎂=所有能量代謝打折。甘胺酸鎂是吸收率最高的鎂型態，同時甘胺酸本身也是神經鎮靜物質，能量+放鬆雙效。',card:'energy'},
+  {n:'氣循環',mech:'氣血運行促進',effect:'⚡ 能量輸送通道暢通',
+   detail:'粒線體產生ATP後，需要通過血液循環輸送到全身各組織。氣循環促進「氣血運行」，確保能量有效抵達需要的部位。對手腳冰冷、循環差導致的疲勞特別有效。',card:'energy'},
+  {n:'血循環',mech:'微血管循環優化',effect:'⚡ 末梢組織獲氧 + 活力感恢復',
+   detail:'含天然血管擴張成分，改善末梢微循環，讓能量和氧氣真正送達每一個細胞。微循環改善後，很多人反映「手腳暖了、精神也變好了」，這正是能量輸送效率提升的直接表現。',card:'energy'},
+  {n:'水循環',mech:'細胞水代謝優化',effect:'⚡ 代謝廢物排出 + 能量轉換效率↑',
+   detail:'細胞內的代謝反應都在水環境中進行，水循環確保細胞內外水的交換效率。代謝廢物無法排出=細胞環境惡化=能量代謝效率下降。補充水循環有助於維持細胞內環境的純淨。',card:'energy'},
+ ]},
+
+{id:'neuro',label:'🧠 神經系統',color:'var(--neuro)',bg:'rgba(129,140,248,.06)',
+ title:'🧠 神經系統',
+ why:'焦慮是希望最大的殺手。長期壓力→皮質醇升高→免疫下降→修復停止→絕望加深。穩定神經系統 = 降低焦慮 = 讓大腦進入希望模式。',
+ neg:'副交感活化 → 皮質醇↓ → 杏仁核警覺性↓ → 前額葉功能↑（理性思考、規劃未來）→ 希望感恢復',
+ hyd:'全身氧化壓力↓ → 神經細胞保護↑ → 認知清明度↑ → 更容易從高維視角看待處境',
+ nutrients:[
+  {n:'甘胺酸鎂（GABA協同）',mech:'雙重神經鎮靜',effect:'🧠 焦慮↓ + 深睡↑',
+   detail:'鎂抑制NMDA受體（過度激發的源頭）；GABA是主要抑制性神經傳導物質，降低杏仁核恐懼信號。兩者協同作用：白天減少焦慮、晚上促進深睡，是最溫和最根本的神經穩定策略。',card:'neuro'},
+  {n:'GABA',mech:'主要抑制性神經傳導',effect:'🧠 恐懼↓ + 放鬆感↑',
+   detail:'GABA直接作用於杏仁核，降低「戰逃反應」的觸發閾值。癌友長期處於恐懼中，杏仁核持續過度激發，補充GABA可以協助大腦切換到「休息修復模式」，這是希望感得以出現的神經基礎。',card:'neuro'},
+  {n:'青春方（DHEA前驅物）',mech:'HPA軸平衡',effect:'🧠 壓力荷爾蒙恢復平衡',
+   detail:'慢性病大量消耗DHEA（壓力恢復的荷爾蒙）。青春方補充荷爾蒙前驅物，幫助HPA軸（下視丘-腦垂體-腎上腺軸）恢復平衡，整體壓力抵抗力提升，人開始有「能量應對挑戰」的感覺。',card:'neuro'},
+  {n:'神經營養素（B群+B12）',mech:'神經修復 + 髓鞘保護',effect:'🧠 神經病變改善 + 認知清晰',
+   detail:'B12是神經髓鞘的必需營養素，缺乏導致神經傳導減慢→思維遲緩→悲觀感增加。B6是GABA和血清素合成的必需輔酶，補充神經營養素讓大腦「重新連線」，思維清晰度恢復=希望感增加。',card:'neuro'},
+ ]},
+
+{id:'gut',label:'🦠 腸道系統',color:'var(--gut)',bg:'rgba(52,211,153,.06)',
+ title:'🦠 腸道系統',
+ why:'腸道是「第二大腦」。90%的血清素在腸道合成。腸道菌相失衡→血清素↓→情緒下滑→希望感降低。修復腸道=從底層重建情緒穩定的基礎。',
+ neg:'副交感活化 → 迷走神經信號↑ → 腸道蠕動恢復 → 腸腦軸溝通改善 → 情緒穩定',
+ hyd:'腸道氧化壓力↓ → 腸道炎症↓ → 菌相環境改善 → 有益菌繁殖↑ → 神經傳導物質合成正常',
+ nutrients:[
+  {n:'丁酸鈉',mech:'緊密連結修復',effect:'🦠 腸漏封堵 + 全身炎症↓',
+   detail:'短鏈脂肪酸，腸道上皮細胞的直接燃料，修復Claudin-1和Occludin緊密連結蛋白。腸漏修復=毒素不再大量入血=免疫系統不再持續過激=身體有更多資源支持情緒和希望感。',card:'gut'},
+  {n:'酶菌醣體',mech:'菌相+免疫雙向調節',effect:'🦠 腸道生態系統重建',
+   detail:'益生菌+益生質+植化素三合一，修復腸道菌相多樣性，同時調節腸道免疫（GALT）。腸道菌相多樣性與心理韌性直接相關——研究發現憂鬱症患者腸道菌相單一化，補充酶菌醣體可從根本改善情緒基礎。',card:'gut'},
+  {n:'孢子益生菌',mech:'耐熱耐酸高存活',effect:'🦠 菌相重建高效率',
+   detail:'孢子型菌株耐熱耐酸，存活率遠高於一般益生菌，真正抵達腸道發揮作用。治療期間腸道受損嚴重，孢子益生菌是菌相重建的首選，腸道菌相改善後，情緒穩定性顯著提升。',card:'gut'},
+  {n:'腸寶（B3/菸鹼醯胺）',mech:'腸細胞NAD+能量',effect:'🦠 腸道細胞活力↑',
+   detail:'B3→NAD+是腸道上皮細胞的能量代謝核心。腸道細胞更新快速，需要大量NAD+維持正常增殖。補充腸寶讓腸道細胞有充足能量自我修復，腸道健康=情緒穩定=希望感基礎。',card:'gut'},
+ ]},
+];
+
+// SYMPTOMS
+const ALL_SYMS=[
+  {icon:'😮‍💨',name:'嚴重疲勞',sys:['energy']},
+  {icon:'🌫️',name:'腦霧',sys:['energy','neuro']},
+  {icon:'😰',name:'長期焦慮',sys:['neuro']},
+  {icon:'😴',name:'失眠',sys:['neuro','energy']},
+  {icon:'😔',name:'情緒低落',sys:['neuro','gut']},
+  {icon:'🍽️',name:'食慾不振',sys:['gut','energy']},
+  {icon:'💩',name:'腸道問題',sys:['gut']},
+  {icon:'🔋',name:'下午無力',sys:['energy']},
+  {icon:'😢',name:'容易哭泣',sys:['neuro']},
+  {icon:'❓',name:'找不到意義',sys:['neuro','gut']},
+  {icon:'🚫',name:'不想行動',sys:['energy','neuro']},
+  {icon:'😵',name:'恐懼無助',sys:['neuro']},
+  {icon:'🤢',name:'消化吸收差',sys:['gut','energy']},
+  {icon:'💊',name:'治療後極虛',sys:['energy','gut']},
+  {icon:'🌙',name:'睡眠品質差',sys:['neuro','energy']},
+  {icon:'💪',name:'體力極差',sys:['energy']},
+  {icon:'🧠',name:'思維遲緩',sys:['neuro','energy']},
+  {icon:'🫀',name:'心悸不安',sys:['neuro','energy']},
+];
+
+// FLASHCARDS
+const FC_CARDS=[
+  {eye:'希望本質',big:'希望',zh:'相信自己仍有改變結果的能力',detail:'希望 = 目標 × 路徑 × 能動性。不是相信奇蹟，而是相信「仍有可能」。三者缺一不可，但只要有一項存在，希望就能存在。'},
+  {eye:'希望生成',big:'小行動',zh:'希望不是等來的，是行動後產生的',detail:'小行動→小改善→小成功→信心增加→希望增加。今天多睡30分鐘→精神好一點→開始相信能改善→希望出現。'},
+  {eye:'能量系統',big:'粒線寶',zh:'疲勞消除，行動才有可能',detail:'CoQ10是電子傳遞鏈核心，95%ATP生成需要它。硫辛酸保護粒線體不被氧化。體力回來=有力量走下一步=希望的物質基礎。'},
+  {eye:'能量系統',big:'NMN',zh:'細胞年輕化，持久能量',detail:'NMN→NAD+補充細胞能量代謝核心輔酶。慢性病消耗大量NAD+，補充NMN直接恢復細胞活力，也活化Sirtuin長壽蛋白。'},
+  {eye:'能量系統',big:'全酶',zh:'吸收不好，補充白費',detail:'全酶含蛋白酶、脂肪酶、澱粉酶，提升食物分解效率，讓所有補充品真正進入細胞。消化酵素是所有補充品的「放大器」。'},
+  {eye:'能量系統',big:'循環三方',zh:'氣循環+血循環+水循環',detail:'能量需要被輸送。氣循環促氣血運行，血循環優化微循環，水循環維持細胞水環境。三者確保ATP真正抵達需要的每一個細胞。'},
+  {eye:'能量系統',big:'脾胃健',zh:'消化力=能量提取力',detail:'促進胃酸和消化液分泌，重建消化系統主動功能。治療後食慾不振、消化差的患者，脾胃健可從根本恢復消化力，讓飲食能量真正被利用。'},
+  {eye:'神經系統',big:'甘胺酸鎂',zh:'焦慮下降，希望才能出現',detail:'鎂抑制NMDA受體降低神經過激，甘胺酸降低核心體溫促深睡。焦慮是希望最大的殺手，穩定神經系統是希望的神經基礎。'},
+  {eye:'神經系統',big:'GABA',zh:'大腦從戰鬥模式切換到修復模式',detail:'GABA直接作用於杏仁核，降低「戰逃反應」觸發閾值。癌友長期恐懼→杏仁核過激→希望感消失。GABA是切換到修復模式的關鍵。'},
+  {eye:'腸道系統',big:'酶菌醣體',zh:'90%血清素在腸道，腸道就是情緒器官',detail:'腸道菌相多樣性與心理韌性直接相關。酶菌醣體三合一修復菌相和免疫，腸道健康=情緒穩定=希望感的生理基礎。'},
+  {eye:'黑科技',big:'負離子',zh:'希望環境放大器',detail:'副交感↑→皮質醇↓→大腦從戰鬥切換修復模式→更容易產生希望感。負離子不是直接補充，而是創造讓希望出現的神經環境。'},
+  {eye:'黑科技',big:'氫氧水',zh:'修復資源保護器',detail:'氧化壓力↓→粒線體保護↑→疲勞感減少→身體有更多能量→更容易相信「未來可以改善」=希望出現的物質條件。'},
+  {eye:'高維總結',big:'仍有下一步',zh:'即使不知道結果，仍願意持續行動',detail:'希望不是保證結果。而是：即使不確定，仍相信值得繼續。這是人面對疾病時最珍貴的能力，也是補充身體材料最重要的原因。'},
+];
+
+// QUIZ
+const QUIZ=[
+  {type:'希望本質',q:'希望的科學定義是？',opts:['相信奇蹟會發生','保持正面思想','相信自己仍有改變結果的能力（目標×路徑×能動性）','接受命運的安排'],ans:2,exp:'希望不是幻想，而是認知狀態：相信未來仍可被自己影響。希望公式：目標×路徑×能動性，三者缺一不可，但只要有一項存在，希望就能存在。'},
+  {type:'能量機制',q:'為什麼說「體力是希望的物質基礎」？',opts:['身體好才值得活','體力回來→有力量行動→行動產生改善→改善帶來希望感，能量是希望的實際驅動力','正能量才能治病','體力強免疫就強'],ans:1,exp:'希望是行動後產生的。沒有體力=沒有行動=沒有改善=沒有希望。粒線寶+CoQ10+NMN提升能量，讓「行動」這件事變得可能。'},
+  {type:'營養機制',q:'全酶（消化酵素）對補充其他營養素的關係是？',opts:['兩者沒有關係','全酶本身就是維生素','全酶是所有補充品的放大器——消化酵素不足=吸收差=補充品無效，全酶讓其他補充品真正進入細胞','全酶只幫助消化食物'],ans:2,exp:'全酶含蛋白酶、脂肪酶、澱粉酶，全面提升食物和補充品的分解效率。再好的補充品，吸收差就等於白補。全酶是提升所有補充品效率的關鍵基礎。'},
+  {type:'神經機制',q:'腸道系統為何影響希望感？',opts:['腸道影響體重','腸道是免疫器官','90%血清素在腸道合成，腸道菌相多樣性直接影響情緒穩定性和心理韌性，腸道健康=情緒穩定=希望的生理基礎','腸道只影響消化'],ans:2,exp:'腸腦軸：腸道是「第二大腦」。腸道菌相失衡→血清素↓→情緒低落→希望感降低。修復腸道=從底層重建情緒穩定。丁酸鈉+酶菌醣體+孢子益生菌是腸道修復三叉戟。'},
+  {type:'希望生成',q:'「希望不是等來的」的正確解釋是？',opts:['要有信仰才能有希望','希望是天生的性格','希望是行動後產生的——小行動→小改善→小成功→信心增加→希望增加，主動創造比被動等待有效','不努力就沒希望'],ans:2,exp:'希望生成迴圈：小行動→小改善→小成功→信心↑→希望↑。癌友不要等「大改善」才覺得有希望，而要觀察：睡眠改善了、食慾好了、體力稍微好一點——每個小改善都是希望的信號。'},
+  {type:'黑科技',q:'負離子機對希望感的作用機制是？',opts:['直接增加血清素','補充負離子礦物質','副交感活化→皮質醇↓→大腦從戰鬥模式切換到修復模式→前額葉功能恢復→更容易規劃未來和感受希望','直接治療憂鬱'],ans:2,exp:'負離子不是直接治療，而是創造「讓希望出現的神經環境」。當大腦持續在戰鬥模式時，很難感受到希望。副交感活化=修復模式=希望感的神經基礎。'},
+  {type:'控制論',q:'絕望的控制論定義是？',opts:['對未來沒有期待','身體很差的狀態','預測未來=持續惡化，認為「無論做什麼都沒用」→系統封閉→停止行動→真的惡化','對現在不滿意'],ans:2,exp:'控制論：絕望=預測系統封閉。希望=預測未來仍存在改善可能。希望不需要100%確定，只需要「仍有可能」就足夠讓系統保持開放，繼續行動。'},
+  {type:'能量機制',q:'氣循環、血循環、水循環在希望系統中的角色是？',opts:['只是傳統中醫產品','補充微量元素','能量輸送通道——粒線體產生的ATP需要循環系統輸送到全身，三循環確保能量真正抵達每一個需要的細胞','心臟健康補充品'],ans:2,exp:'能量三循環：氣循環（氣血運行）+ 血循環（微血管優化）+ 水循環（細胞水環境）共同確保ATP從粒線體出發，抵達全身末梢組織。循環差=能量輸送不到=疲勞感=希望感下降。'},
+];
+
+// ═══ STATE ═══
+let selSyms=new Set(),curSys='energy';
+let fcWords=[],fcIdx=0,fcOK=0,fcNG=0,fcFlipped=false;
+let qData=[],qIdx=0,qC=0,qW=0,qAnsed=false,comboN=0,comboT=null;
+
+window.onload=()=>{renderSymGrid();renderSysContents();startFC();startQuiz();};
+
+function gp(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+}
+
+// DIAGNOSIS
+function renderSymGrid(){
+  document.getElementById('symGrid').innerHTML=ALL_SYMS.map(s=>`
+    <button class="sym-btn" onclick="toggleSym('${s.name}',this)">
+      <span class="sy-icon">${s.icon}</span>
+      <span class="sy-name">${s.name}</span>
+      <span class="sy-sub">${s.sys.map(id=>SYSTEMS.find(x=>x.id===id)?.label.replace(/⚡|🧠|🦠/g,'').trim()).join(' + ')}</span>
+    </button>`).join('');
+}
+function toggleSym(name,el){if(selSyms.has(name)){selSyms.delete(name);el.classList.remove('sel');}else{selSyms.add(name);el.classList.add('sel');}}
+function runDiag(){
+  if(!selSyms.size){alert('請先選擇至少一個狀況');return;}
+  const scores={energy:0,neuro:0,gut:0};
+  selSyms.forEach(sym=>{const s=ALL_SYMS.find(x=>x.name===sym);if(s)s.sys.forEach(id=>{if(scores[id]!==undefined)scores[id]++;});});
+  const maxS=Math.max(...Object.values(scores));
+  const sysArr=SYSTEMS.map(s=>({...s,score:scores[s.id]||0})).sort((a,b)=>b.score-a.score);
+  document.getElementById('sysScoreGrid').innerHTML=sysArr.map(s=>{
+    const pct=maxS>0?Math.round(s.score/maxS*100):0;const hit=s.score>0;
+    const col=s.color.replace('var(','').replace(')','').trim();
+    return `<div class="ssg${hit?' hit':''}" style="border-color:${hit?col+'55':'var(--bdr)'};opacity:${hit?1:.4}">
+      <div class="ssg-top">
+        <div class="ssg-ico" style="background:${col}18">${s.label.split(' ')[0]}</div>
+        <div><div class="ssg-name" style="color:${hit?s.color:'var(--dim)'}">${s.title.replace(/⚡|🧠|🦠/g,'').trim()}</div>
+        <div class="ssg-pct" style="color:${hit?s.color:'var(--dim)'}">${hit?`需補充 ${pct}%`:'目前正常'}</div></div>
+      </div>
+      <div class="ssg-bar-bg"><div class="ssg-bar" style="background:${s.color};width:${pct}%"></div></div>
+      <div class="ssg-syms">${[...selSyms].filter(sym=>{const sm=ALL_SYMS.find(x=>x.name===sym);return sm&&sm.sys.includes(s.id);}).map(sym=>`<span class="ssg-sym-tag" style="background:${col}18;color:${s.color}">${sym}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const top=sysArr.filter(s=>s.score>0);
+  document.getElementById('recGrid').innerHTML=top.flatMap(s=>s.nutrients.slice(0,3).map(n=>`
+    <div class="rec-card" style="border-top-color:${s.color}">
+      <div class="rc-sys" style="color:${s.color}">${s.label}</div>
+      <div class="rc-name">${n.n}</div>
+      <div class="rc-mech">${n.mech}</div>
+      <div class="rc-effect">${n.effect}</div>
+      <div class="rc-why">${n.detail}</div>
+      <a class="rc-buy" href="${BUY}" target="_blank">🛒 訂購</a>
+    </div>`)).join('');
+  document.getElementById('diagResult').classList.add('show');
+  setTimeout(()=>document.getElementById('diagResult').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function resetDiag(){selSyms.clear();document.querySelectorAll('.sym-btn').forEach(b=>b.classList.remove('sel'));document.getElementById('diagResult').classList.remove('show');}
+
+// SYSTEMS
+function setSysTab(id,btn){
+  curSys=id;
+  document.querySelectorAll('.sys-tab').forEach(t=>{t.classList.remove('on');t.style.background='';t.style.color='';});
+  document.querySelectorAll('.sys-content').forEach(c=>c.classList.remove('on'));
+  const s=SYSTEMS.find(x=>x.id===id);
+  btn.classList.add('on');btn.style.background=s.color;btn.style.color='#040200';
+  document.getElementById('sysc-'+id).classList.add('on');
+}
+function renderSysContents(){
+  document.getElementById('sysContents').innerHTML=SYSTEMS.map(s=>`
+    <div class="sys-content${s.id===curSys?' on':''}" id="sysc-${s.id}">
+      <div class="sys-head">
+        <div class="sys-h1" style="color:${s.color}">${s.title}</div>
+        <div class="sys-why">${s.why}</div>
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:10px">💊 對應補充品 — 機制 × 功效 × 行銷重點</div>
+      <div class="nt-grid">
+        ${s.nutrients.map(n=>`<div class="nt-card ${n.card}">
+          <div class="nt-top">
+            <span class="nt-name">${n.n}</span>
+            <span class="nt-mech-badge" style="background:${s.color}18;color:${s.color}">${n.mech}</span>
+          </div>
+          <div class="nt-effect" style="color:${s.color}">${n.effect}</div>
+          <div class="nt-detail">${n.detail}</div>
+          <a class="nt-buy" href="${BUY}" target="_blank">🛒 訂購</a>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:9px">⚡ 黑科技對應（希望環境支持）</div>
+      <div class="tech-row">
+        <div class="tech-card tech-neg">
+          <div class="tech-t" style="color:var(--neg)">🌬️ 負離子機</div>
+          <div class="tech-flow">${s.neg.split('→').map((p,i)=>i===0?`<b>${p.trim()}</b>`:`<span class="arr">→</span> ${p.trim()}`).join(' ')}</div>
+          <a class="tech-buy" href="${BUY}" target="_blank">🛒 查看負離子機</a>
+        </div>
+        <div class="tech-card tech-hyd">
+          <div class="tech-t" style="color:var(--hyd)">💧 氫氧水</div>
+          <div class="tech-flow">${s.hyd.split('→').map((p,i)=>i===0?`<b>${p.trim()}</b>`:`<span class="arr">→</span> ${p.trim()}`).join(' ')}</div>
+          <a class="tech-buy" href="${BUY}" target="_blank">🛒 查看氫氧水</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// FLASHCARD
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+function startFC(){
+  fcWords=shuffle([...FC_CARDS]);fcIdx=0;fcOK=0;fcNG=0;fcFlipped=false;
+  document.getElementById('fcResult').style.display='none';
+  document.getElementById('fcCard').style.display='';
+  document.getElementById('fcBtns').style.display='none';
+  document.getElementById('fcCard').classList.remove('flip');renderFC();
+}
+function renderFC(){
+  if(fcIdx>=fcWords.length){showFCR();return;}
+  const c=fcWords[fcIdx];
+  document.getElementById('fcBar').style.width=(fcIdx/fcWords.length*100)+'%';
+  document.getElementById('fcCtr').textContent=`第 ${fcIdx+1} / ${fcWords.length} 張`;
+  document.getElementById('fcSeen').textContent=fcIdx;
+  document.getElementById('fcOK').textContent=fcOK;
+  document.getElementById('fcNG').textContent=fcNG;
+  ['fcEye','fcEye2'].forEach(id=>document.getElementById(id).textContent=c.eye);
+  document.getElementById('fcBig').textContent=c.big;
+  document.getElementById('fcZh').textContent=c.zh;
+  document.getElementById('fcDetail').textContent=c.detail;
+  document.getElementById('fcCard').classList.remove('flip');
+  fcFlipped=false;document.getElementById('fcBtns').style.display='none';
+}
+function flipFC(){document.getElementById('fcCard').classList.toggle('flip');fcFlipped=!fcFlipped;document.getElementById('fcBtns').style.display=fcFlipped?'flex':'none';}
+function markFC(ok){if(ok)fcOK++;else{fcNG++;fcWords.push(fcWords[fcIdx]);}fcIdx++;renderFC();}
+function skipFC(){fcIdx++;renderFC();}
+function showFCR(){
+  document.getElementById('fcResult').style.display='block';document.getElementById('fcCard').style.display='none';
+  const pct=fcOK/(fcOK+fcNG)*100||0;
+  document.getElementById('rStars').textContent=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':'⭐';
+  document.getElementById('rScore').textContent=`記住 ${fcOK} 個`;
+  document.getElementById('rMsg').textContent=pct>=90?'希望模型全掌握！你已經有了行動的知識！🎉':pct>=70?'很好！繼續鞏固各系統的補充邏輯。':'多複習幾遍，理解機制才能真正幫助自己和別人。';
+}
+
+// QUIZ
+function startQuiz(){
+  qData=shuffle([...QUIZ]);qIdx=0;qC=0;qW=0;qAnsed=false;comboN=0;
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizArea').style.display='';renderQ();
+}
+function renderQ(){
+  if(qIdx>=qData.length){showQR();return;}
+  qAnsed=false;
+  const q=qData[qIdx];
+  document.getElementById('qN').textContent=qIdx+1;
+  document.getElementById('qC').textContent=qC;
+  document.getElementById('qW').textContent=qW;
+  document.getElementById('qBar').style.width=(qIdx/qData.length*100)+'%';
+  document.getElementById('qType').textContent=q.type;
+  document.getElementById('qQ').textContent=q.q;
+  document.getElementById('qExp').classList.remove('show');
+  document.getElementById('qNext').style.display='none';
+  document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>`
+    <button class="qopt" onclick="ansQ(this,${i},${q.ans},'${q.exp.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+}
+function ansQ(btn,chosen,ans,exp){
+  if(qAnsed)return;qAnsed=true;
+  const ok=chosen===ans;
+  document.querySelectorAll('.qopt').forEach((b,i)=>{b.disabled=true;if(i===chosen)b.classList.add(ok?'ok':'bad');else if(i===ans)b.classList.add('ok');});
+  if(ok){qC++;comboN++;showCombo();}else{qW++;comboN=0;}
+  const e=document.getElementById('qExp');
+  e.innerHTML=`<b>${ok?'✅ 正確！':'❌ 解析：'}</b> ${exp}`;e.classList.add('show');
+  document.getElementById('qNext').style.display='block';
+}
+function nextQ(){qIdx++;renderQ();}
+function showCombo(){
+  if(comboN<3)return;
+  const b=document.getElementById('comboBadge');b.textContent=`🔥 ${comboN}連！`;b.style.display='block';
+  clearTimeout(comboT);comboT=setTimeout(()=>b.style.display='none',1400);
+}
+function showQR(){
+  document.getElementById('quizResult').style.display='block';document.getElementById('quizArea').style.display='none';
+  const pct=qC/(qC+qW)*100||0;
+  document.getElementById('qStars').textContent=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':'⭐';
+  document.getElementById('qScore').textContent=`${qC}/${qC+qW}`;
+  document.getElementById('qMsg').textContent=pct>=90?'希望系統專家！你可以幫助更多人找到下一步！🎉':pct>=70?'很棒！繼續深化各補充品的機制理解。':'多複習補充品機制，能幫助你更精準地分享和推薦。';
+}
+</script>
+</body>
+</html>
